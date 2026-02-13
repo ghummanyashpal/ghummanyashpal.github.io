@@ -1,0 +1,162 @@
+diff --git a/bridgebot_model.md b/bridgebot_model.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..3c91f40ae305c209bbda732d30108ec51b7f0b35
+--- /dev/null
++++ b/bridgebot_model.md
+@@ -0,0 +1,156 @@
++# BridgeBot: Therapist-Guided Between-Session Skills Companion
++
++## Vision
++BridgeBot is a **therapist-augmenting** client support system that helps clients practice therapy-aligned skills between sessions. It is explicitly bounded: not a therapist, not a crisis service, and not a diagnostic tool.
++
++## Product Principle
++**Clinician intent drives personalization.**
++
++Flow:
++1. Therapist defines a care plan.
++2. BridgeBot delivers narrow, structured micro-interventions.
++3. Therapist receives pattern summaries (not transcript-heavy surveillance).
++
++---
++
++## 1) System Architecture
++
++### A. Therapist Portal (Clinician Control Layer)
++Therapists configure:
++- Client goals (e.g., panic reduction, conflict communication, sleep routine)
++- Modality emphasis (CBT, ACT, attachment reflection, emotion regulation)
++- Excluded topics/triggers ("do-not-use" constraints)
++- Language/cultural framing preferences
++- Prompt cadence and windows (e.g., twice daily, weekends only)
++- Clinician-approved escalation text for non-crisis difficult moments
++
++**Design requirement:** prompts are generated from this structured plan rather than unconstrained model improvisation.
++
++### B. Client Chat (Micro-Intervention Layer)
++Session template:
++1. **Fast check-in**
++   - Stress level (0–10)
++   - Dominant affect (anxious/angry/sad/numb/other)
++2. **Choose a skill**
++   - 2-minute breathing reset
++   - CBT thought check
++   - ACT values step
++   - Attachment reflection
++   - Communication rehearsal
++3. **Tiny action**
++   - One exercise + one near-term implementation intention
++4. **Agency close**
++   - "What is one small step you can try in the next hour?"
++
++**Interaction constraints:**
++- No diagnosis
++- No dependency language/relational simulation
++- No role confusion about therapist status
++
++### C. Therapist Summary Dashboard (Pattern Layer)
++Weekly summary artifacts:
++- Trigger clusters (time/context patterns)
++- Skill utilization and completion rates
++- Friction points/drop-off moments
++- Stress trend indicators
++
++Default output should prioritize **aggregates over raw logs** unless explicit informed consent allows transcript access.
++
++---
++
++## 2) Personalization Without Intrusion
++
++### Inputs
++- Preferred interaction mode: concise text, checklist, voice-note prompts
++- Trauma sensitivity setting: grounding-first vs structured cognitive prompts
++- Culture/values framing preferences
++- Practical context constraints (e.g., mobile/shift/driver-safe timing)
++
++### Outputs
++Same intervention, adjusted wrapper:
++- Collectivist frame: "How can you protect your peace and relationships today?"
++- Time-limited frame: "You have 3 minutes before your next task—want a reset?"
++- Trauma-informed frame: "We can ground without going into details."
++
++---
++
++## 3) Safety & Ethics Guardrails
++
++### Boundary Messaging (persistent)
++- "I am a skills support tool, not a therapist."
++- "This tool cannot provide emergency or crisis response."
++
++### High-intensity but non-crisis handling
++When user content indicates distress:
++- Offer clinician-approved grounding or containment exercise
++- Offer structured note capture for next therapy session
++- Offer local support reminder language only if preconfigured by program
++
++### Privacy Defaults
++- Data minimization by design
++- Summary-level analytics first
++- Client controls: pause, mute windows, opt-out, delete history policies
++- Transparent retention policy and consent states
++
++---
++
++## 4) MVP Roadmap
++
++### MVP v1 (Thesis/Practicum feasible)
++- Daily check-in flow
++- One CBT micro-skill module
++- One ACT micro-skill module
++- Therapist-configurable homework plan template
++- Weekly PDF summary export
++
++### MVP v2
++- Attachment reflection module
++- Cultural framing toggles (language/metaphor variants)
++- Learning style modes (bullet prompts vs reflective journaling)
++
++---
++
++## 5) Research/Evaluation Plan
++
++Potential 6–8 week pilot metrics:
++- **Adherence:** completed check-ins per week
++- **Engagement quality:** skill completion and immediate self-rated usefulness
++- **Care continuity:** missed-session rates vs baseline
++- **Symptom proxy:** stress trend movement
++- **Alliance impact:** therapist + client perception of support vs interference
++- **Equity lens:** comparative outcomes across cultural groups and contexts
++
++Study design options:
++- Single-arm feasibility pilot with pre/post trends
++- Small quasi-experimental cohort with matched historical controls
++
++---
++
++## 6) Technical Prototype Blueprint
++
++### Minimal stack
++- Frontend: lightweight mobile-first web app
++- Backend: API service + rules engine for plan-constrained prompt selection
++- Storage: encrypted relational DB with summary tables separated from message store
++- Reporting: scheduled summary job producing clinician-facing PDF/HTML
++
++### Core services
++- `plan-service`: therapist configuration + constraints
++- `session-orchestrator`: check-in flow and skill routing
++- `safety-filter`: policy checks and boundary phrase enforcement
++- `summary-engine`: aggregate metrics and weekly reports
++
++### Data model (starter entities)
++- Therapist
++- Client
++- CarePlan
++- PromptWindow
++- CheckIn
++- SkillAttempt
++- SessionSummary
++- ConsentRecord
++
++---
++
++## 7) Product Positioning
++BridgeBot is best positioned as a **between-session adherence and reflection companion** that strengthens therapist-directed care rather than replacing therapeutic judgment.
